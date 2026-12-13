@@ -148,6 +148,11 @@ export default function App() {
               <span>{LOJA.horario}</span>
               <a href={`tel:+55${LOJA.whatsapp.slice(2)}`}>{LOJA.whatsappExibido}</a>
             </div>
+            <ol className="como-funciona" aria-label="Como funciona">
+              <li><strong>1. Escolha</strong> no cardápio</li>
+              <li><strong>2. Adicione</strong> à sacola</li>
+              <li><strong>3. Envie</strong> pelo WhatsApp</li>
+            </ol>
           </div>
         </section>
 
@@ -279,6 +284,7 @@ export default function App() {
                   <button type="button" className={entrega ? "ativo" : ""} onClick={() => setEntrega(true)}>Entrega · {formatarBRL(LOJA.entregaTaxaCentavos)}</button>
                 </div>
                 <p className="sacola-total">Total: <strong>{formatarBRL(total)}</strong></p>
+                <p className="painel-nota">Pagamento na retirada ou na entrega (demonstração). Preparo de exemplo: 20–30 min após a confirmação no WhatsApp.</p>
                 <a className="botao-whats botao-cheio" href={linkWhatsApp} target="_blank" rel="noreferrer" onClick={registrarPedido}>
                   Enviar pedido pelo WhatsApp
                 </a>

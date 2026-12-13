@@ -3,6 +3,7 @@
 Demonstração pública de restaurante/marmita: cardápio por categoria, sacola e **pedido em 2 toques pelo WhatsApp** (adicionar → enviar), sem login para o cliente. Painel do dono guarda os pedidos localmente (só neste navegador) para avaliar o fluxo.
 
 > Empresa, endereço e telefone fictícios. Nenhum pedido ou mensagem vai para um canal real. Não indexar (meta robots no HTML).
+> Base de perfil: restaurantes/marmitas independentes bem avaliados de Junqueirópolis mapeados no Google Maps em 12/12/2026 (nome, endereço, telefone e preços trocados; não é nenhum deles).
 
 ## Stack e comandos
 
