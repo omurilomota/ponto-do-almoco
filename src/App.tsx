@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { CARDAPIO, CATEGORIAS, LOJA, type MenuItem } from "@/data/menu";
+import { CARDAPIO, LOJA, PERIODOS, type MenuItem } from "@/data/menu";
 import {
   adicionarItem,
   ajustarQuantidade,
@@ -23,9 +23,9 @@ type Pedido = {
 };
 
 const CORES_CATEGORIA: Record<string, string> = {
-  "Almoços": "#b34a24",
-  Marmitas: "#7a4a21",
-  Espetinhos: "#94351f",
+  Padaria: "#a8642c",
+  "Lanches & Porções": "#b34a24",
+  Pizzas: "#94351f",
   Bebidas: "#3f6b4f",
 };
 
@@ -62,6 +62,8 @@ export default function App() {
   const [sacolaAberta, setSacolaAberta] = useState(false);
   const [painelAberto, setPainelAberto] = useState(false);
   const [entrega, setEntrega] = useState(false);
+  const [periodo, setPeriodo] = useState<"dia" | "noite">("dia");
+  const categoriasVisiveis = PERIODOS[periodo];
 
   useEffect(() => {
     try {
@@ -139,14 +141,19 @@ export default function App() {
         <section className="hero">
           <div className="container">
             <p className="hero-local">{LOJA.endereco}</p>
-            <h1>Almoço pronto em <em>2 toques</em>.</h1>
+            <h1>Padaria de dia, pizza à noite — <em>pedido em 2 toques</em>.</h1>
             <p className="hero-sub">
-              Escolha no cardápio, toque em enviar — o pedido chega montado no WhatsApp,
-              sem cadastro e sem baixar aplicativo. Retire no balcão ou receba por {formatarBRL(LOJA.entregaTaxaCentavos)}.
+              De manhã, pães e café no balcão. À noite, lanches, porções e pizzas.
+              Escolha no cardápio do período, toque em enviar — o pedido chega montado no WhatsApp,
+              sem cadastro e sem baixar aplicativo.
             </p>
             <div className="hero-infos">
               <span>{LOJA.horario}</span>
               <a href={`tel:+55${LOJA.whatsapp.slice(2)}`}>{LOJA.whatsappExibido}</a>
+            </div>
+            <div className="periodo-toggle" role="group" aria-label="Período do cardápio">
+              <button type="button" className={periodo === "dia" ? "ativo" : ""} aria-pressed={periodo === "dia"} onClick={() => setPeriodo("dia")}>Durante o dia · padaria</button>
+              <button type="button" className={periodo === "noite" ? "ativo" : ""} aria-pressed={periodo === "noite"} onClick={() => setPeriodo("noite")}>À noite · lanches e pizzas</button>
             </div>
             <ol className="como-funciona" aria-label="Como funciona">
               <li><strong>1. Escolha</strong> no cardápio</li>
@@ -158,14 +165,14 @@ export default function App() {
 
         <nav className="categorias" aria-label="Categorias do cardápio">
           <div className="container categorias-lista">
-            {CATEGORIAS.map((cat) => (
+            {categoriasVisiveis.map((cat) => (
               <a key={cat} href={`#${cat.toLowerCase().replace(/\s+/g, "-")}`}>{cat}</a>
             ))}
           </div>
         </nav>
 
         <div className="container">
-          {CATEGORIAS.map((categoria) => (
+          {categoriasVisiveis.map((categoria) => (
             <section key={categoria} id={categoria.toLowerCase().replace(/\s+/g, "-")} className="secao-cardapio" aria-label={categoria}>
               <h2>{categoria}</h2>
               <div className="grade-itens">
