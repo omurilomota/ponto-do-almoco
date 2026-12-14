@@ -168,6 +168,20 @@ export default function App() {
           </div>
         </nav>
 
+        <section className="faixa-encomendas" id="encomendas-destaque" aria-label="Encomendas para festa">
+          <div className="container faixa-inner">
+            <div>
+              <h2>Encomendas para festa</h2>
+              <p>
+                Bolo sob encomenda, salgados para o cento e torta doce — com pelo menos 48h de
+                antecedência (exemplo da demonstração). Você escolhe, envia pelo WhatsApp e
+                confirma data, tamanho e detalhes na conversa.
+              </p>
+            </div>
+            <a className="botao-claro" href="#encomendas">Ver encomendas</a>
+          </div>
+        </section>
+
         <div className="container">
           {CATEGORIAS.map((categoria) => (
             <section key={categoria} id={categoria.toLowerCase().replace(/\s+/g, "-")} className="secao-cardapio" aria-label={categoria}>
@@ -213,6 +227,30 @@ export default function App() {
           ))}
         </div>
 
+        <section className="visite" aria-label="Visite a padaria">
+          <div className="container">
+            <h2>Visite a padaria</h2>
+            <div className="visite-grid">
+              <div className="visite-card">
+                <strong>Endereço</strong>
+                <p>{LOJA.endereco}</p>
+                <a href="https://maps.google.com/?q=Rua+das+Palmeiras+420+Adamantina+SP" target="_blank" rel="noreferrer">Abrir no mapa</a>
+              </div>
+              <div className="visite-card">
+                <strong>Horários</strong>
+                <p>{LOJA.horario}</p>
+              </div>
+              <div className="visite-card">
+                <strong>Pedir agora</strong>
+                <p>
+                  <a href={`tel:+55${LOJA.whatsapp.slice(2)}`}>{LOJA.whatsappExibido}</a>
+                </p>
+                <p>WhatsApp para pedidos e encomendas.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <footer className="rodape">
           <div className="container rodape-inner">
             <div>
@@ -231,6 +269,11 @@ export default function App() {
           </div>
           <p className="rodape-aviso">
             Demonstração pública — empresa, endereço e telefone fictícios. Pedidos ficam salvos só neste navegador.
+          </p>
+          <p className="rodape-credito">
+            <a href="https://wa.me/5518998133524" target="_blank" rel="noreferrer" aria-label="Falar com Murilo Mota no WhatsApp">
+              Desenvolvido por Murilo Mota · 55 (18) 99813-3524
+            </a>
           </p>
         </footer>
         {quantidade > 0 ? <div className="espaco-barra" /> : null}

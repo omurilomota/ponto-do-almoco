@@ -64,6 +64,7 @@ export const CARDAPIO: MenuItem[] = [
     nome: "Enroladinho de salsicha",
     categoria: "Salgados & Doces",
     descricao: "Salsicha enrolada na massa da casa, assado até dourar.",
+    imagem: "/images/salgados.jpg",
     precoCentavos: 560,
     detalhe: "Unidade",
   },
