@@ -156,6 +156,7 @@ export default function App() {
               <li><strong>2. Adicione</strong> à sacola</li>
               <li><strong>3. Envie</strong> pelo WhatsApp</li>
             </ol>
+            <img className="hero-foto" src="/images/hero-buffet.jpg" alt="Balcão de padaria com comidas servidas — foto ilustrativa" />
           </div>
         </section>
 
@@ -176,9 +177,13 @@ export default function App() {
                   const qtd = itemNaSacola(item.id);
                   return (
                     <article key={item.id} className="item-card">
-                      <div className="item-marca" style={{ background: CORES_CATEGORIA[item.categoria] }} aria-hidden="true">
-                        {iniciais(item.nome)}
-                      </div>
+                      {item.imagem ? (
+                        <img className="item-foto" src={item.imagem} alt={`Foto ilustrativa de ${item.nome}`} loading="lazy" />
+                      ) : (
+                        <div className="item-marca" style={{ background: CORES_CATEGORIA[item.categoria] }} aria-hidden="true">
+                          {iniciais(item.nome)}
+                        </div>
+                      )}
                       <div className="item-corpo">
                         <div className="item-topo">
                           <h3>{item.nome}</h3>

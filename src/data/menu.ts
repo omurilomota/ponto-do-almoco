@@ -5,6 +5,7 @@ export type MenuItem = {
   descricao: string;
   precoCentavos: number;
   detalhe?: string;
+  imagem?: string;
 };
 
 export const CATEGORIAS = ["Padaria", "Salgados & Doces", "Cafeteria", "Encomendas"] as const;
@@ -46,6 +47,7 @@ export const CARDAPIO: MenuItem[] = [
     nome: "Coxinha",
     categoria: "Salgados & Doces",
     descricao: "Massa de batata, recheio de frango temperado e farinha crocante.",
+    imagem: "/images/coxinha.jpg",
     precoCentavos: 520,
     detalhe: "Unidade",
   },
