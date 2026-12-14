@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { CARDAPIO, LOJA, PERIODOS, type MenuItem } from "@/data/menu";
+import { CARDAPIO, CATEGORIAS, LOJA, type MenuItem } from "@/data/menu";
 import {
   adicionarItem,
   ajustarQuantidade,
@@ -24,9 +24,9 @@ type Pedido = {
 
 const CORES_CATEGORIA: Record<string, string> = {
   Padaria: "#a8642c",
-  "Lanches & Porções": "#b34a24",
-  Pizzas: "#94351f",
-  Bebidas: "#3f6b4f",
+  "Salgados & Doces": "#b34a24",
+  Cafeteria: "#3f6b4f",
+  Encomendas: "#94351f",
 };
 
 function carregarCarrinho(): CartLine[] {
@@ -62,8 +62,6 @@ export default function App() {
   const [sacolaAberta, setSacolaAberta] = useState(false);
   const [painelAberto, setPainelAberto] = useState(false);
   const [entrega, setEntrega] = useState(false);
-  const [periodo, setPeriodo] = useState<"dia" | "noite">("dia");
-  const categoriasVisiveis = PERIODOS[periodo];
 
   useEffect(() => {
     try {
@@ -92,6 +90,8 @@ export default function App() {
       return item ? { nome: item.nome, quantidade: l.quantidade, precoCentavos: item.precoCentavos } : null;
     })
     .filter((l): l is NonNullable<typeof l> => l !== null);
+
+  const temEncomenda = carrinho.some((l) => porId.get(l.id)?.categoria === "Encomendas");
 
   const mensagem = montarMensagemWhatsApp(linhas, entrega, LOJA.entregaTaxaCentavos);
   const linkWhatsApp = `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(mensagem)}`;
@@ -141,19 +141,15 @@ export default function App() {
         <section className="hero">
           <div className="container">
             <p className="hero-local">{LOJA.endereco}</p>
-            <h1>Padaria de dia, pizza à noite — <em>pedido em 2 toques</em>.</h1>
+            <h1>Pão fresco, café e encomendas — <em>pedido em 2 toques</em>.</h1>
             <p className="hero-sub">
-              De manhã, pães e café no balcão. À noite, lanches, porções e pizzas.
-              Escolha no cardápio do período, toque em enviar — o pedido chega montado no WhatsApp,
-              sem cadastro e sem baixar aplicativo.
+              Pães, salgados, doces e café para o dia a dia no balcão — e bolos e salgados
+              sob encomenda para a sua festa. Escolha no cardápio, toque em enviar: o pedido
+              chega montado no WhatsApp, sem cadastro e sem baixar aplicativo.
             </p>
             <div className="hero-infos">
               <span>{LOJA.horario}</span>
               <a href={`tel:+55${LOJA.whatsapp.slice(2)}`}>{LOJA.whatsappExibido}</a>
-            </div>
-            <div className="periodo-toggle" role="group" aria-label="Período do cardápio">
-              <button type="button" className={periodo === "dia" ? "ativo" : ""} aria-pressed={periodo === "dia"} onClick={() => setPeriodo("dia")}>Durante o dia · padaria</button>
-              <button type="button" className={periodo === "noite" ? "ativo" : ""} aria-pressed={periodo === "noite"} onClick={() => setPeriodo("noite")}>À noite · lanches e pizzas</button>
             </div>
             <ol className="como-funciona" aria-label="Como funciona">
               <li><strong>1. Escolha</strong> no cardápio</li>
@@ -165,14 +161,14 @@ export default function App() {
 
         <nav className="categorias" aria-label="Categorias do cardápio">
           <div className="container categorias-lista">
-            {categoriasVisiveis.map((cat) => (
+            {CATEGORIAS.map((cat) => (
               <a key={cat} href={`#${cat.toLowerCase().replace(/\s+/g, "-")}`}>{cat}</a>
             ))}
           </div>
         </nav>
 
         <div className="container">
-          {categoriasVisiveis.map((categoria) => (
+          {CATEGORIAS.map((categoria) => (
             <section key={categoria} id={categoria.toLowerCase().replace(/\s+/g, "-")} className="secao-cardapio" aria-label={categoria}>
               <h2>{categoria}</h2>
               <div className="grade-itens">
@@ -290,6 +286,9 @@ export default function App() {
                   <button type="button" className={!entrega ? "ativo" : ""} onClick={() => setEntrega(false)}>Retiro no balcão</button>
                   <button type="button" className={entrega ? "ativo" : ""} onClick={() => setEntrega(true)}>Entrega · {formatarBRL(LOJA.entregaTaxaCentavos)}</button>
                 </div>
+                {temEncomenda ? (
+                  <p className="painel-nota">Encomenda: confirme data e detalhes na conversa do WhatsApp.</p>
+                ) : null}
                 <p className="sacola-total">Total: <strong>{formatarBRL(total)}</strong></p>
                 <p className="painel-nota">Pagamento na retirada ou na entrega (demonstração). Preparo de exemplo: 20–30 min após a confirmação no WhatsApp.</p>
                 <a className="botao-whats botao-cheio" href={linkWhatsApp} target="_blank" rel="noreferrer" onClick={registrarPedido}>
